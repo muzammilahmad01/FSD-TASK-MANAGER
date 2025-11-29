@@ -1,0 +1,37 @@
+[
+    {
+        "task_id": 1,
+        "title": "Complete Full Stack Assignment",
+        "description": "Finish Assignment 3 with Flask and Python implementation",
+        "status": "Completed",
+        "created_at": "2025-11-29 10:30:00"
+    },
+    {
+        "task_id": 2,
+        "title": "Study Flask Framework",
+        "description": "Learn routing, templates, and Jinja2 syntax",
+        "status": "Completed",
+        "created_at": "2025-11-28 14:20:00"
+    },
+    {
+        "task_id": 3,
+        "title": "Practice Python OOP",
+        "description": "Work on classes, methods, and inheritance concepts",
+        "status": "Completed",
+        "created_at": "2025-11-27 09:15:00"
+    },
+    {
+        "task_id": 4,
+        "title": "Review Exception Handling",
+        "description": "Implement try-except blocks for robust error management",
+        "status": "Pending",
+        "created_at": "2025-11-29 11:45:00"
+    },
+    {
+        "task_id": 5,
+        "title": "Design CSS Styling",
+        "description": "Create responsive and modern UI for task manager",
+        "status": "Pending",
+        "created_at": "2025-11-29 13:00:00"
+    }
+]

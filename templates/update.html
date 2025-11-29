@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Task - Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>✏️ Update Task</h1>
+            <nav class="breadcrumb">
+                <a href="{{ url_for('index') }}">Home</a> / Update Task
+            </nav>
+        </header>
+
+        <main>
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <div class="form-container">
+                <form method="POST" action="{{ url_for('update_task') }}">
+                    <div class="form-group">
+                        <label for="task_id">Task ID *</label>
+                        <input type="number" id="task_id" name="task_id" placeholder="Enter task ID" required min="1"
+                            value="{{ task.task_id if task else '' }}">
+                        <small>Enter the ID of the task you want to update</small>
+                    </div>
+
+                    {% if task %}
+                    <div class="task-info">
+                        <h3>Current Task Details:</h3>
+                        <p><strong>Title:</strong> {{ task.title }}</p>
+                        <p><strong>Current Description:</strong> {{ task.description if task.description else 'No
+                            description' }}</p>
+                        <p><strong>Current Status:</strong>
+                            <span class="status-badge status-{{ task.status.lower() }}">
+                                {{ task.status }}
+                            </span>
+                        </p>
+                    </div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="description">New Description</label>
+                        <textarea id="description" name="description" rows="5"
+                            placeholder="Enter new description (leave empty to keep current)"></textarea>
+                        <small>Leave empty if you don't want to change the description</small>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="mark_completed" id="mark_completed">
+                            <span>Mark this task as Completed</span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Update Task</button>
+                        <a href="{{ url_for('view_tasks') }}" class="btn btn-secondary">View All Tasks</a>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="help-section">
+                <h3>💡 Quick Tips:</h3>
+                <ul>
+                    <li>You can update the description, status, or both</li>
+                    <li>Leave the description field empty to keep the current description</li>
+                    <li>Check the "Mark as Completed" box to change status</li>
+                    <li>View all tasks to find the task ID you need</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p><a href="{{ url_for('index') }}">← Back to Home</a></p>
+        </footer>
+    </div>
+</body>
+
+</html>

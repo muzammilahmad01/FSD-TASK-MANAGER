@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Task Management System</h1>
+            <p class="subtitle">Organize your tasks efficiently</p>
+        </header>
+
+        <main>
+            <div class="welcome-box">
+                <h2>Welcome to Task Manager!</h2>
+                <p>Manage your daily tasks with ease. Add, view, update, and delete tasks seamlessly.</p>
+            </div>
+
+            <div class="nav-grid">
+                <a href="{{ url_for('add_task') }}" class="nav-card add">
+                    <div class="icon">➕</div>
+                    <h3>Add Task</h3>
+                    <p>Create a new task</p>
+                </a>
+
+                <a href="{{ url_for('view_tasks') }}" class="nav-card view">
+                    <div class="icon">📝</div>
+                    <h3>View Tasks</h3>
+                    <p>See all your tasks</p>
+                </a>
+
+                <a href="{{ url_for('update_task') }}" class="nav-card update">
+                    <div class="icon">✏️</div>
+                    <h3>Update Task</h3>
+                    <p>Modify existing tasks</p>
+                </a>
+
+                <a href="{{ url_for('delete_task') }}" class="nav-card delete">
+                    <div class="icon">🗑️</div>
+                    <h3>Delete Task</h3>
+                    <p>Remove completed tasks</p>
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Full Stack Development Assignment 3 &copy; 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
